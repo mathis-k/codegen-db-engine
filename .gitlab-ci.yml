@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------------------
+# IMLAB
+# ---------------------------------------------------------------------------
+
+stages:
+  - test
+
+tests:
+  stage: test
+  script:
+    - mkdir -p cmake-build-debug
+    - cd cmake-build-debug
+    - cmake -GNinja -DCMAKE_BUILD_TYPE=Debug ..
+    - ninja
+    - ./tester --gtest_filter=TPCCTest.*
+    - ./tester --gtest_filter=ParserTest.*
+    - ./tester --gtest_filter=SemanaTest.*
+    - ./tester --gtest_filter=DatabaseTest.*
+    - ./tester --gtest_filter=OptimizerTest.*
+
+linter:
+  stage: test
+  script:
+    - mkdir -p cmake-build-debug
+    - cd cmake-build-debug
+    - cmake -GNinja -DCMAKE_BUILD_TYPE=Debug ..
+    - ninja
+    - ninja lint
+  allow_failure: true
